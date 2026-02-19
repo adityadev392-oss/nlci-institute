@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel</title>
+<style>
+body{font-family:Arial;background:#eee;padding:30px}
+.card{background:#fff;padding:20px;border-radius:10px;margin-bottom:20px}
+input{padding:10px;margin:5px 0;width:100%}
+button{padding:10px;background:#0d47a1;color:#fff;border:none}
+</style>
+</head>
+<body>
+
+<div id="login" class="card">
+<h2>Admin Login</h2>
+<input id="user" placeholder="Username">
+<input id="pass" placeholder="Password" type="password">
+<button onclick="login()">Login</button>
+<p id="lmsg"></p>
+</div>
+
+<div id="panel" style="display:none">
+<div class="card">
+<h3>Add Student</h3>
+<input id="sname" placeholder="Name">
+<input id="scourse" placeholder="Course">
+<button onclick="addStudent()">Add</button>
+</div>
+
+<div class="card">
+<h3>Generate Certificate</h3>
+<input id="cid" placeholder="Student ID">
+<button onclick="generateCert()">Generate</button>
+<p id="cmsg"></p>
+</div>
+</div>
+
+<script src="firebase.js"></script>
+<script>
+function login(){
+if(user.value==="admin" && pass.value==="1234"){
+login.style.display="none";
+panel.style.display="block";
+}else{
+lmsg.innerText="Wrong login";
+}
+}
+
+function addStudent(){
+let id="STU"+Math.floor(Math.random()*100000);
+firebase.database().ref("students/"+id).set({
+name:sname.value,course:scourse.value,id:id
+});
+alert("Student Added ID: "+id);
+}
+
+function generateCert(){
+let id=document.getElementById("cid").value;
+let cert="CERT"+Math.floor(Math.random()*1000000);
+firebase.database().ref("certificates/"+cert).set({student:id});
+cmsg.innerText="Certificate No: "+cert;
+}
+</script>
+
+</body>
+</html>

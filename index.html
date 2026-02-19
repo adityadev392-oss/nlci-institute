@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>NLCI Institute</title>
+<style>
+body{font-family:Arial;margin:0;background:#f5f5f5}
+header{background:#0d47a1;color:#fff;padding:20px;text-align:center}
+section{padding:30px}
+.card{background:#fff;padding:20px;margin:15px 0;border-radius:10px}
+button{padding:10px 15px;background:#0d47a1;color:#fff;border:none;border-radius:6px}
+.whatsapp{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;padding:15px;border-radius:50%}
+</style>
+</head>
+<body>
+
+<header>
+<h1>NLCI Institute</h1>
+<p>Empowering Students with Skills</p>
+</header>
+
+<section>
+<div class="card">
+<h2>Courses</h2>
+<ul>
+<li>ADCA</li>
+<li>DCA</li>
+<li>CCC</li>
+<li>Tally + GST</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Admission Form</h2>
+<input id="name" placeholder="Student Name"><br><br>
+<input id="course" placeholder="Course"><br><br>
+<button onclick="admit()">Submit Admission</button>
+<p id="msg"></p>
+</div>
+</section>
+
+<a class="whatsapp" href="https://wa.me/91XXXXXXXXXX">💬</a>
+
+<script src="firebase.js"></script>
+<script>
+function admit(){
+let name=document.getElementById("name").value;
+let course=document.getElementById("course").value;
+let id="STU"+Math.floor(Math.random()*100000);
+
+firebase.database().ref("students/"+id).set({
+name:name,course:course,id:id
+});
+
+document.getElementById("msg").innerText="Admission Successful. ID: "+id;
+}
+</script>
+</body>
+</html>

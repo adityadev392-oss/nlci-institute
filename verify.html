@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Verify Certificate</title>
+<style>
+body{font-family:Arial;text-align:center;padding:40px}
+input{padding:10px}
+button{padding:10px;background:#0d47a1;color:#fff;border:none}
+</style>
+</head>
+<body>
+
+<h2>Certificate Verification</h2>
+<input id="cert" placeholder="Certificate No">
+<button onclick="verify()">Verify</button>
+<p id="result"></p>
+
+<script src="firebase.js"></script>
+<script>
+function verify(){
+let id=cert.value;
+firebase.database().ref("certificates/"+id).once("value",snap=>{
+if(snap.exists()){
+result.innerText="Valid Certificate";
+}else{
+result.innerText="Invalid Certificate";
+}
+});
+}
+</script>
+</body>
+</html>

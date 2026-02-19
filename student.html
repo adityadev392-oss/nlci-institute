@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Student Portal</title>
+<style>
+body{font-family:Arial;padding:30px;background:#f4f4f4}
+.card{background:#fff;padding:20px;border-radius:10px}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>Student Portal</h2>
+<input id="sid" placeholder="Enter Student ID">
+<button onclick="load()">Login</button>
+<div id="profile"></div>
+</div>
+
+<script src="firebase.js"></script>
+<script>
+function load(){
+let id=sid.value;
+firebase.database().ref("students/"+id).once("value",snap=>{
+let s=snap.val();
+if(!s){profile.innerText="Not found";return;}
+profile.innerHTML="Name: "+s.name+"<br>Course: "+s.course+"<br>ID: "+s.id;
+});
+}
+</script>
+</body>
+</html>
